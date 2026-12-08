@@ -7,17 +7,16 @@
 [![Works with Claude](https://img.shields.io/badge/Works%20with-Claude-orange)](https://claude.ai)
 [![Works with ChatGPT](https://img.shields.io/badge/Works%20with-ChatGPT-10a37f)](https://chatgpt.com/plugins/plugin_asdk_app_6a26d97bd46081918642a70d07cf07d4)
 [![Works with Cursor](https://img.shields.io/badge/Works%20with-Cursor-black)](https://cursor.com)
-[![smithery badge](https://smithery.ai/badge/tools-3uci/timelinesai-whatsapp)](https://smithery.ai/servers/tools-3uci/timelinesai-whatsapp)
 
-Connect your **TimelinesAI WhatsApp inbox** to Claude, ChatGPT, Cursor, Codex, Grok or any MCP client. Ask what needs a reply, then reply, react, label and assign chats from a prompt. 60+ tools, all running as **you**: read and reply to chats, manage labels, notes and quick replies, set up webhooks, invite teammates and pull WABA analytics, for both regular WhatsApp numbers and WhatsApp Business API (WABA) numbers.
+Connect your **TimelinesAI WhatsApp inbox** to Claude, ChatGPT, Cursor, Codex, Grok or any MCP client. Ask what needs a reply, then reply, react, label and assign chats from a prompt. 90 tools, all running as **you**: read, search and reply to chats, manage labels, notes, comments and quick replies, read call transcripts, set up webhooks, manage teammates and pull WABA analytics, for both regular WhatsApp numbers and WhatsApp Business API (WABA) numbers.
 
-**Included in every TimelinesAI plan at no extra charge.** [Website](https://timelines.ai/whatsapp-mcp?utm_source=github&utm_medium=mcp_directory&utm_campaign=mcp_launch&utm_content=readme_top) · [Setup guide](https://timelines.ai/whatsapp-mcp-guide) · [MCP Academy](https://timelines.ai/academy/mcp)
+**No WhatsApp Business API approval needed:** connect a regular WhatsApp number by QR code or pairing code. Included in every TimelinesAI plan at no extra charge. [Website](https://timelines.ai/whatsapp-mcp?utm_source=github&utm_medium=mcp_directory&utm_campaign=mcp_launch&utm_content=readme_top) · [Setup guide](https://timelines.ai/whatsapp-mcp-guide) · [MCP Academy](https://timelines.ai/academy/mcp)
 
 ---
 
 ## What is this?
 
-The TimelinesAI MCP server is a remote control for your real WhatsApp inbox inside [TimelinesAI](https://timelines.ai). Connect once with your TimelinesAI login, then your AI assistant gains 60+ tools across **chat discovery**, **messaging**, **triage** (labels, assignments, notes, read/unread, AI autoresponse), **quick replies**, **webhooks**, **team management**, **message insights**, **WABA analytics**, **phone-code pairing** and **workspace introspection**, for both regular WhatsApp numbers (connected by QR code) and **WhatsApp Business API (WABA)** numbers.
+The TimelinesAI MCP server is a remote control for your real WhatsApp inbox inside [TimelinesAI](https://timelines.ai). Connect once with your TimelinesAI login, then your AI assistant gains 90 tools across **chat discovery**, **message search**, **messaging**, **files**, **calls**, **triage** (labels, assignments, notes, read/unread, AI autoresponse), **quick replies**, **webhooks**, **team management**, **message insights**, **message comments**, **WABA analytics**, **phone-code pairing** and **workspace introspection**, for both regular WhatsApp numbers (connected by QR code) and **WhatsApp Business API (WABA)** numbers.
 
 It's a hosted server: nothing to install, no API keys. Your assistant connects to `https://mcp.services.timelines.ai/mcp` and you sign in once.
 
@@ -109,24 +108,25 @@ or, for a tour:
 
 ---
 
-## Tool catalog (66 tools)
+## Tool catalog (90 tools)
 
-Two parallel sets of tools (one for **regular WhatsApp numbers** connected by QR code, one for **WhatsApp Business API (WABA)** numbers) plus workspace, quick-reply and webhook tools shared by both. Use the set that matches the number you are working with.
+Two parallel sets of tools (one for **regular WhatsApp numbers** connected by QR code, one for **WhatsApp Business API (WABA)** numbers) plus workspace, search, quick-reply and webhook tools shared by both. Use the set that matches the number you are working with.
 
 | Group | Tools |
 |---|---|
-| Workspace and team (shared) | 7 |
+| Workspace and team (shared) | 9 |
+| Search (shared) | 1 |
 | Quick replies (shared) | 5 |
 | Webhooks (shared) | 5 |
-| WhatsApp: QR-connected numbers | 24 |
-| WhatsApp Business API (WABA) | 25 |
-| **Total** | **66** |
+| WhatsApp: QR-connected numbers | 40 |
+| WhatsApp Business API (WABA) | 30 |
+| **Total** | **90** |
 
 > **Connected before 11 Nov 2026?** Webhooks, quick-reply editing and invitations need extra permissions. Disconnect and reconnect the MCP once to get them. If one of these tools returns 401 or 403, reconnecting is the first fix.
 
-### Workspace and team: 7 tools
+### Workspace and team: 9 tools
 
-Shared by both sets. Everything except `workspace_invite` and `workspace_invitation_revoke` is read-only.
+Shared by both sets. Invites, revokes and teammate changes need admin rights.
 
 | Tool | Purpose |
 |---|---|
@@ -136,7 +136,15 @@ Shared by both sets. Everything except `workspace_invite` and `workspace_invitat
 | `workspace_me` | Who this connection is signed in as: user, role and team. Check before invites or revokes |
 | `workspace_invite` | Invite someone to the workspace by email, with role and team. Needs admin rights. Re-sends a pending invite |
 | `workspace_invitation_revoke` | Revoke a pending invitation. Needs admin rights |
+| `workspace_teammate_update` | Change a teammate's role or team. Needs admin rights |
+| `workspace_teammate_remove` | Remove a teammate from the workspace. Cannot be undone. Needs admin rights |
 | `get_more_tools` | Ask the server for additional tools that fit a goal |
+
+### Search: 1 tool
+
+| Tool | Purpose |
+|---|---|
+| `message_search` | Find messages and comments by their text across every chat you can see, 20/page |
 
 ### Quick replies: 5 tools
 
@@ -162,7 +170,7 @@ Subscribe your own URL to workspace events (messages, chats, calls, WhatsApp acc
 | `webhook_update` | Change URL or event type, or pause and resume deliveries |
 | `webhook_delete` | Remove a subscription for good |
 
-### WhatsApp (QR-connected numbers): 24 tools
+### WhatsApp (QR-connected numbers): 40 tools
 
 #### Chat discovery + inspection: 6 tools
 
@@ -177,9 +185,9 @@ Browse and read. No writes.
 | `message_status_history` | Sending timeline of one message: when it was sent, delivered and read |
 | `message_reactions` | Who reacted to a message and with which emoji |
 
-#### Messaging writes: 5 tools
+#### Messaging and files: 7 tools
 
-**Quota-consuming.** Same monthly messaging budget as the TimelinesAI UI.
+Sent messages use the same monthly messaging budget as the TimelinesAI UI.
 
 | Tool | Purpose |
 |---|---|
@@ -188,6 +196,8 @@ Browse and read. No writes.
 | `message_reply` | Threaded reply to a specific message |
 | `message_react` | Set or clear an emoji reaction on a message |
 | `file_upload_from_url` | Store a file from a public URL and get a `file_uid` to send as an attachment |
+| `file_upload` | Upload a file from your device (up to 10 MB) and get its `file_uid` |
+| `file_list` | Find files already uploaded to the workspace |
 
 #### Chat mutations: 11 tools
 
@@ -207,16 +217,56 @@ State + triage operations on chats. Idempotent label and assign ops.
 | `chat_set_ai_autoresponse` | Turn the AI auto-reply on or off for this chat |
 | `chat_add_note` | Add an internal note, visible to teammates only, never sent to the contact |
 
-#### Connect a number: 2 tools
+#### Typing and read receipts: 2 tools
+
+The contact can see these.
+
+| Tool | Purpose |
+|---|---|
+| `chat_send_typing` | Show "typing..." to the contact for 8 seconds |
+| `chat_send_read_receipt` | Mark messages read on WhatsApp (blue ticks, if read receipts are on) |
+
+#### Sync and deletion: 3 tools
+
+| Tool | Purpose |
+|---|---|
+| `chat_unsync` | Turn Message Sync off: new incoming messages are not saved |
+| `chat_enable_sync` | Turn Message Sync back on |
+| `chat_delete` | Delete a chat from TimelinesAI. Cannot be undone |
+
+#### Message comments: 4 tools
+
+Internal remarks on one message. Only your team sees them.
+
+| Tool | Purpose |
+|---|---|
+| `message_comment_list` | Comments on a message, oldest first |
+| `message_comment_create` | Add a comment |
+| `message_comment_update` | Edit your own comment |
+| `message_comment_delete` | Delete your own comment |
+
+#### Calls: 4 tools
+
+Needs calling to be on for the workspace.
+
+| Tool | Purpose |
+|---|---|
+| `call_list` | WhatsApp calls, newest first. Filter by chat, number, direction, date and status |
+| `call_details` | One call: parties, duration, recording and transcript status |
+| `call_recording` | Download link for the recording, valid 15 minutes |
+| `call_transcript` | What was said on the call |
+
+#### Connect or disconnect a number: 3 tools
 
 | Tool | Purpose |
 |---|---|
 | `whatsapp_account_start_phone_pairing` | Start linking a WhatsApp number by phone code, no QR scan. Needs the `accounts:write` permission |
 | `whatsapp_account_phone_pairing_status` | Read the pairing state and the 8-character code to enter in WhatsApp > Linked devices |
+| `whatsapp_account_disconnect` | Disconnect a number. Messages stop syncing until it is connected again |
 
-### WhatsApp Business API (WABA): 25 tools
+### WhatsApp Business API (WABA): 30 tools
 
-#### Accounts + chat discovery: 8 tools
+#### Accounts + chat discovery: 9 tools
 
 Browse and read. No writes.
 
@@ -225,6 +275,7 @@ Browse and read. No writes.
 | `waba_accounts` | WABA numbers you can send from. Use `id` as `waba_account_id` |
 | `waba_account_details` | One WABA account: status, owner, display phone number, Meta ids |
 | `waba_list_chats` | WABA chats you can see. Filter by open/closed, assignee, WABA account, phone; 50/page. Check `service_window_is_open` before sending |
+| `waba_chats_by_ad` | Chats that came from a Meta click-to-WhatsApp ad, filtered by ad id or time |
 | `waba_chat_details` | One WABA chat: service window, assignment, labels, WABA account |
 | `waba_chat_history` | Messages in a WABA chat, newest first. Filter by date and direction, page with message-UID cursors |
 | `waba_message_details` | Inspect one WABA message; failed sends include `failure_reason` |
@@ -271,6 +322,17 @@ State + triage operations on WABA chats. After any mutation, `waba_chat_details`
 | `waba_chat_rename` | Rename the WABA chat in TimelinesAI and synced CRMs |
 | `waba_chat_mark_read` | Mark the WABA chat read in the shared inbox |
 | `waba_chat_mark_unread` | Mark the WABA chat unread in the shared inbox |
+
+#### Message comments: 4 tools
+
+Internal remarks on one message. Only your team sees them.
+
+| Tool | Purpose |
+|---|---|
+| `waba_message_comment_list` | Comments on a WABA message, oldest first |
+| `waba_message_comment_create` | Add a comment |
+| `waba_message_comment_update` | Edit your own comment |
+| `waba_message_comment_delete` | Delete your own comment |
 
 → Full schemas and example prompts: [`docs/tools.md`](docs/tools.md)
 

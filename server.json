@@ -2,14 +2,22 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.InitechSoftware/whatsapp-mcp-by-timelinesai",
   "title": "WhatsApp MCP by TimelinesAI",
-  "description": "Run your WhatsApp inbox from Claude, ChatGPT, Cursor or any MCP client: chats, messaging, quick replies, webhooks, team and WABA analytics. 60+ tools.",
-  "version": "1.0.3",
+  "description": "Run your team's WhatsApp inbox from Claude, ChatGPT, Cursor or any AI assistant.",
+  "version": "1.0.4",
+  "websiteUrl": "https://timelines.ai/whatsapp-mcp?utm_source=mcp_registry&utm_medium=mcp_directory&utm_campaign=mcp_launch",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/InitechSoftware/whatsapp-mcp-by-timelinesai/main/plugins/timelinesai-whatsapp/.claude-plugin/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/InitechSoftware/whatsapp-mcp-by-timelinesai",
     "source": "github"
   },
-  "homepage": "https://timelines.ai/whatsapp-mcp",
-  "license": "MIT",
   "remotes": [
     {
       "type": "streamable-http",
