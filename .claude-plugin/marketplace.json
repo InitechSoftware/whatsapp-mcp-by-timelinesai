@@ -1,7 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "timelinesai",
-  "owner": { "name": "TimelinesAI", "email": "support@timelines.ai" },
+  "owner": {
+    "name": "TimelinesAI",
+    "email": "support@timelines.ai"
+  },
   "description": "Official TimelinesAI plugins for Claude Code.",
   "plugins": [
     {
@@ -9,24 +12,43 @@
       "source": "./plugins/timelinesai-whatsapp",
       "description": "Connect your team's WhatsApp inbox to Claude, ChatGPT, Cursor or any MCP client. Ask what needs a reply, then reply, label and assign chats from a prompt.",
       "version": "1.0.3",
-      "author": { "name": "TimelinesAI", "email": "support@timelines.ai" },
+      "author": {
+        "name": "TimelinesAI",
+        "email": "support@timelines.ai"
+      },
       "homepage": "https://timelines.ai/whatsapp-mcp",
       "repository": "https://github.com/InitechSoftware/whatsapp-mcp-by-timelinesai",
       "license": "MIT",
       "category": "messaging",
-      "keywords": ["whatsapp", "inbox", "messaging", "crm", "customer-support", "sales"]
+      "keywords": [
+        "whatsapp",
+        "inbox",
+        "messaging",
+        "crm",
+        "customer-support",
+        "sales"
+      ]
     },
     {
       "name": "business-api-inbox-for-whatsapp",
       "source": "./plugins/business-api-inbox-for-whatsapp",
-      "description": "Manage your team's TimelinesAI WhatsApp Business API inbox from Claude: find chats that need a reply, then reply, send approved templates, label, assign and close chats.",
-      "version": "1.0.0",
-      "author": { "name": "IniTech Software (TimelinesAI)", "email": "support@timelines.ai" },
+      "description": "Manage your TimelinesAI WhatsApp Business API inbox from Claude: find the chats that need a reply, then reply, send approved templates, label, assign and close chats.\n\nYou need a WhatsApp Business API number connected to TimelinesAI. No number yet? You can set one up in TimelinesAI.\n\nBuilt for sales and support teams that use TimelinesAI as their WhatsApp CRM and shared inbox.\n\nWhat you can do\n• Triage: list and search chats by open or closed, teammate, number or phone, find messages by their text, find chats from Meta click-to-WhatsApp ads, and read the history around any message.\n• Act: reply in an open chat, send an approved template, start a conversation from a template, and react to messages. It can also delete internal comments and saved quick replies.\n• Manage: add or remove labels, assign or unassign chats to teammates, rename, close and reopen chats.\n• Collaborate: add internal comments (only your team sees them) and reuse saved quick replies.\n• Measure: daily messaging volume, by country and pricing category.\n• Stay in control: see your numbers, approved templates and team, and check delivery status and failure reasons for any message.\n\nHow it works\nSign in with your TimelinesAI account (OAuth, no API keys). Every action runs as you, under your TimelinesAI permissions. Claude reads your team's customer conversations to do this. Messages are real: recipients get real WhatsApp messages, so check what Claude is about to send. Template messages may be charged by Meta.\n\nBefore you start\n• A TimelinesAI account with a WhatsApp Business API number connected.\n• Free text only works while the 24-hour service window is open; otherwise use an approved template.\n• WhatsApp only, not email or other messengers.\n\nTimelinesAI is an independent product. It is not made by, affiliated with, or endorsed by WhatsApp or Meta.",
+      "version": "1.1.0",
+      "author": {
+        "name": "IniTech Software (TimelinesAI)",
+        "email": "support@timelines.ai"
+      },
       "homepage": "https://timelines.ai/whatsapp-business-api-mcp",
       "repository": "https://github.com/InitechSoftware/whatsapp-mcp-by-timelinesai",
       "license": "MIT",
       "category": "messaging",
-      "keywords": ["whatsapp", "whatsapp-business-api", "messaging", "crm", "inbox"]
+      "keywords": [
+        "whatsapp",
+        "whatsapp-business-api",
+        "messaging",
+        "crm",
+        "inbox"
+      ]
     }
   ]
 }
